@@ -34,13 +34,6 @@ echo "Seed: $SEED"
 curl -fsSL "$RAW_IPS" -o IPS.txt || { echo "Failed to download ips.txt"; exit 1; }
 echo "IPS.txt: $(cat IPS.txt)"
 
-# Проверка, че не сканираме грешен блок
-if ! grep -q "205.0.0.0/8" IPS.txt; then
-  echo "❌ ГРЕШКА: IPS.txt не съдържа 205.0.0.0/8. Спри!"
-  echo "Съдържание: $(cat IPS.txt)"
-  exit 1
-fi
-
 LOG="scan_shard_${SHARD_ID}.log"
 OUT="nomad_shard_${SHARD_ID}.txt"
 : > "$OUT"; : > "$LOG"
